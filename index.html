@@ -1,0 +1,192 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vaultly – Strong Password Generator</title>
+<meta name="description" content="Create strong, random passwords and passphrases instantly. Everything happens in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gMint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="gDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e2a6b"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Vaultly</a>
+  <nav aria-label="Main"><a href="#generator">Generator</a><a href="#why">Why it’s safe</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill">🔒 100% private · runs in your browser</span>
+        <h1>Passwords nobody can <em>guess.</em></h1>
+        <p>Create strong, random passwords and easy-to-remember passphrases in one click. Nothing is saved, sent or tracked.</p>
+        <a class="btn" href="#generator">Generate a password</a>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 460" role="img" aria-label="A glowing padlock inside a shield, surrounded by floating password characters">
+          <circle cx="260" cy="230" r="200" fill="url(#gViolet)" opacity=".18"/>
+          <circle cx="260" cy="230" r="150" fill="url(#gMint)" opacity=".16"/>
+          <path d="M260 52l146 52v98c0 92-62 150-146 188-84-38-146-96-146-188v-98z" fill="url(#gDeep)" stroke="url(#gMint)" stroke-width="5"/>
+          <path d="M260 84l116 42v78c0 74-48 122-116 154-68-32-116-80-116-154v-78z" fill="none" stroke="#5eead4" stroke-width="2" opacity=".4"/>
+          <path d="M214 214v-32a46 46 0 0 1 92 0v32" fill="none" stroke="url(#gMint)" stroke-width="16" stroke-linecap="round"/>
+          <rect x="188" y="210" width="144" height="110" rx="26" fill="url(#gMint)"/>
+          <circle cx="260" cy="250" r="14" fill="#0f172a"/><rect x="254" y="258" width="12" height="36" rx="6" fill="#0f172a"/>
+          <g font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="30">
+            <text x="46" y="120" fill="#a78bfa">A</text><text x="426" y="96" fill="#5eead4">7</text>
+            <text x="30" y="300" fill="#f9a8d4">#</text><text x="452" y="270" fill="#a78bfa">k</text>
+            <text x="76" y="390" fill="#5eead4">9</text><text x="410" y="392" fill="#f9a8d4">@</text>
+            <text x="468" y="160" fill="#f9a8d4" font-size="22">*</text><text x="20" y="200" fill="#5eead4" font-size="22">Z</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATOR -->
+  <section class="sec" id="generator">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Generator</span><h2>Build your password</h2><p>Pick your options. A new password appears instantly.</p></div>
+      <div class="gen">
+        <div class="gen-main">
+          <div class="tabs" role="group" aria-label="Type">
+            <button id="tPw" aria-pressed="true">Password</button>
+            <button id="tPh" aria-pressed="false">Passphrase</button>
+          </div>
+
+          <div class="out-wrap">
+            <output id="out" class="out" aria-live="off" aria-label="Generated password"></output>
+            <div class="out-btns">
+              <button class="icon" id="regen" aria-label="Generate a new one" title="Generate new">↻</button>
+              <button class="btn sm" id="copy">Copy</button>
+            </div>
+          </div>
+
+          <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+          <p class="strength"><b id="label">Strong</b> · <span id="bits">0 bits</span> · <span id="crack"></span></p>
+
+          <div id="pwOpts">
+            <label class="range">Length <b id="lenVal">16</b>
+              <input id="len" type="range" min="8" max="64" value="16"></label>
+            <div class="checks">
+              <label><input type="checkbox" id="up" checked><span>Uppercase</span><small>A–Z</small></label>
+              <label><input type="checkbox" id="lo" checked><span>Lowercase</span><small>a–z</small></label>
+              <label><input type="checkbox" id="nu" checked><span>Numbers</span><small>0–9</small></label>
+              <label><input type="checkbox" id="sy" checked><span>Symbols</span><small>!@#$</small></label>
+              <label class="wide"><input type="checkbox" id="am"><span>Avoid look-alike characters</span><small>0 O 1 l I</small></label>
+            </div>
+          </div>
+
+          <div id="phOpts" hidden>
+            <label class="range">Words <b id="wordVal">6</b>
+              <input id="words" type="range" min="4" max="12" value="6"></label>
+            <div class="checks">
+              <label><input type="checkbox" id="cap" checked><span>Capitalise words</span></label>
+              <label><input type="checkbox" id="num" checked><span>Add a number</span></label>
+              <label class="wide sep">Separator
+                <select id="sep"><option value="-">Hyphen ( - )</option><option value=".">Dot ( . )</option><option value="_">Underscore ( _ )</option><option value=" ">Space</option><option value="">None</option></select></label>
+            </div>
+          </div>
+          <p id="msg" class="msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="gen-art" aria-hidden="true">
+          <svg viewBox="0 0 320 420">
+            <rect width="320" height="420" rx="30" fill="url(#gDeep)"/>
+            <circle cx="260" cy="60" r="70" fill="url(#gViolet)" opacity=".35"/><circle cx="50" cy="380" r="80" fill="url(#gMint)" opacity=".25"/>
+            <g transform="translate(70 90) rotate(-12 90 90)"><rect width="180" height="180" rx="34" fill="#fff"/>
+              <g fill="#0f172a"><circle cx="52" cy="52" r="15"/><circle cx="128" cy="52" r="15"/><circle cx="90" cy="90" r="15"/><circle cx="52" cy="128" r="15"/><circle cx="128" cy="128" r="15"/></g></g>
+            <g transform="translate(150 230) rotate(14 60 60)"><rect width="120" height="120" rx="26" fill="url(#gMint)"/>
+              <g fill="#0f172a"><circle cx="34" cy="34" r="11"/><circle cx="86" cy="86" r="11"/><circle cx="60" cy="60" r="11"/></g></g>
+            <g font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="26" fill="#f9a8d4"><text x="36" y="350">x7#Q</text></g>
+            <text x="190" y="378" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="22" fill="#a78bfa">9$mK</text>
+          </svg>
+          <p>Truly random, every time.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SAFE -->
+  <section class="sec alt" id="why">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Why it’s safe</span><h2>Built to keep your secrets secret</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Dice"><rect width="300" height="180" fill="#ecfeff"/><g transform="translate(70 40) rotate(-10 40 40)"><rect width="84" height="84" rx="18" fill="url(#gViolet)"/><g fill="#fff"><circle cx="24" cy="24" r="7"/><circle cx="60" cy="24" r="7"/><circle cx="42" cy="42" r="7"/><circle cx="24" cy="60" r="7"/><circle cx="60" cy="60" r="7"/></g></g><g transform="translate(160 66) rotate(12 38 38)"><rect width="76" height="76" rx="16" fill="url(#gMint)"/><g fill="#0f172a"><circle cx="22" cy="22" r="6"/><circle cx="54" cy="54" r="6"/><circle cx="38" cy="38" r="6"/></g></g></svg></div>
+          <h3>Cryptographically random</h3><p>Uses your browser’s secure random generator, not the weak <code>Math.random()</code>.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Cloud crossed out"><rect width="300" height="180" fill="#faf5ff"/><path d="M92 126a32 32 0 0 1 4-63 46 46 0 0 1 88-6 36 36 0 0 1 20 69z" fill="url(#gViolet)" opacity=".85"/><path d="M80 150L220 30" stroke="#f43f5e" stroke-width="12" stroke-linecap="round"/></svg></div>
+          <h3>Never leaves your device</h3><p>Passwords are made locally. We don’t send, store or log a single one.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Key"><rect width="300" height="180" fill="#fdf2f8"/><circle cx="104" cy="90" r="38" fill="none" stroke="url(#gPink)" stroke-width="16"/><path d="M140 90h110M214 90v28M240 90v20" stroke="url(#gPink)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Long and unique</h3><p>Length is what makes passwords hard to crack. Go up to 64 characters.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="sec" id="tips">
+    <div class="wrap split">
+      <div class="tips-art">
+        <svg viewBox="0 0 480 400" role="img" aria-label="Phone showing a verified sign-in with a password manager">
+          <rect x="10" y="10" width="460" height="380" rx="34" fill="url(#gDeep)"/>
+          <circle cx="400" cy="70" r="80" fill="url(#gViolet)" opacity=".4"/>
+          <rect x="150" y="40" width="180" height="320" rx="30" fill="#f8fafc"/><rect x="214" y="52" width="52" height="8" rx="4" fill="#cbd5e1"/>
+          <circle cx="240" cy="132" r="36" fill="url(#gMint)"/><path d="M222 132l12 12 24-26" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="176" y="196" width="128" height="14" rx="7" fill="#0f172a"/><rect x="176" y="226" width="128" height="40" rx="12" fill="#e2e8f0"/>
+          <g fill="#6366f1"><circle cx="196" cy="246" r="5"/><circle cx="214" cy="246" r="5"/><circle cx="232" cy="246" r="5"/><circle cx="250" cy="246" r="5"/><circle cx="268" cy="246" r="5"/></g>
+          <rect x="176" y="288" width="128" height="40" rx="20" fill="url(#gViolet)"/>
+          <g font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="26"><text x="50" y="150" fill="#5eead4">#8f</text><text x="360" y="250" fill="#f9a8d4">Qx!</text><text x="60" y="300" fill="#a78bfa">k2</text></g>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Good habits</span>
+        <h2>Four tips for safer accounts</h2>
+        <ul class="tips">
+          <li><span>1</span><div><h3>One password per account</h3><p>If one site leaks, the rest stay safe.</p></div></li>
+          <li><span>2</span><div><h3>Use a password manager</h3><p>Let it remember them so you don’t have to.</p></div></li>
+          <li><span>3</span><div><h3>Turn on two-step sign-in</h3><p>A second check stops most account takeovers.</p></div></li>
+          <li><span>4</span><div><h3>Aim for 16 characters or more</h3><p>Longer beats clever every time.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec alt" id="faq">
+    <div class="wrap narrow">
+      <div class="head"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
+      <div class="faq">
+        <details><summary>Do you store my passwords?</summary><p>No. Passwords are created in your browser and disappear when you close or refresh the page.</p></details>
+        <details><summary>What is a passphrase?</summary><p>A passphrase is several random words joined together. They’re easier to remember and type, and strong when long enough. This generator uses a compact word list, so choose 6 or more words for good strength.</p></details>
+        <details><summary>How long should my password be?</summary><p>At least 16 characters for important accounts. A password manager makes long ones painless.</p></details>
+        <details><summary>How is the crack-time estimate worked out?</summary><p>It assumes an attacker who can test ten billion guesses per second on a stolen database. Real-world speeds vary, so treat it as a guide.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Vaultly</a>
+    <small>Passwords are generated in your browser and never leave your device.</small>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
